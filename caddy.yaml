@@ -84,20 +84,10 @@
         restart_policy: unless-stopped
         pull: missing
         recreate: "{{ caddy_config.changed }}"
+        network_mode: host
 
         env:
           TZ: Asia/Taipei
-
-        published_ports:
-          # LAN
-          - "{{ ms01_ip }}:80:80/tcp"
-          - "{{ ms01_ip }}:443:443/tcp"
-          - "{{ ms01_ip }}:443:443/udp"
-
-          # Tailscale
-          - "{{ ms01_tailscale_ip }}:80:80/tcp"
-          - "{{ ms01_tailscale_ip }}:443:443/tcp"
-          - "{{ ms01_tailscale_ip }}:443:443/udp"
 
         volumes:
           - "{{ caddy_dir }}/conf:/etc/caddy:ro"
