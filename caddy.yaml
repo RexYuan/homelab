@@ -74,6 +74,10 @@
           http://flashstor-offsite.glances.{{ service_domain }}.{{ tailscale_domain }} {
               reverse_proxy {{ flashstor_offsite_tailscale_ip }}:61208
           }
+
+          http://immich.{{ service_domain }}, http://immich.{{ service_domain }}.{{ tailscale_domain }} {
+              reverse_proxy {{ ms01_ip }}:2283
+          }
       register: caddy_config
 
     - name: Deploy Caddy

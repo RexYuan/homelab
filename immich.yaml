@@ -1,0 +1,166 @@
+
+---
+# Photo import workflow:
+# 1. Add new photos to ~/Pictures/<folder> on MS-01.
+# 2. Run ~/homelab/immich/import-external.py '<folder>' --apply
+# 3. In Immich, go to Administration → External Libraries → Pictures → Scan.
+#
+# Undated and previously imported media are automatically skipped.
+# Permanently deleting photos in Immich preserves the originals.
+# Never delete ~/homelab/immich/imported.jsonl.
+
+- name: Set up Immich on MS-01
+  hosts: ms01
+
+  vars_files:
+    - common.yaml
+    - secret.yaml
+
+  vars:
+    immich_dir: /home/rex/homelab/immich
+    immich_pictures_dir: /home/rex/homelab/immich/external
+    immich_version: "v3.4.2"
+    immich_postgres_image: "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23"
+    immich_valkey_image: "docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd"
+    immich_db_name: immich
+
+  tasks:
+    - name: Create Immich directories
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: rex
+        group: rex
+        mode: "0755"
+      loop:
+        - "{{ immich_dir }}"
+        - "{{ immich_dir }}/library"
+        - "{{ immich_dir }}/model-cache"
+
+    - name: Deploy Immich external library importer
+      copy:
+        src: services/immich/import-external.py
+        dest: "{{ immich_dir }}/import-external.py"
+        owner: rex
+        group: rex
+        mode: "0755"
+      tags:
+        - external-script
+
+    - name: Create Immich network
+      community.docker.docker_network:
+        name: immich
+        driver: bridge
+        state: present
+        appends: true
+
+    - name: Deploy Immich PostgreSQL
+      community.docker.docker_container:
+        name: immich_postgres
+        image: "{{ immich_postgres_image }}"
+        state: healthy
+        restart_policy: always
+        pull: missing
+        shm_size: 128M
+        healthy_wait_timeout: 300
+
+        networks:
+          - name: immich
+            aliases:
+              - database
+
+        env:
+          POSTGRES_PASSWORD: "{{ immich_db_password }}"
+          POSTGRES_USER: "{{ immich_db_username }}"
+          POSTGRES_DB: "{{ immich_db_name }}"
+          POSTGRES_INITDB_ARGS: "--data-checksums"
+          TZ: Asia/Taipei
+
+        volumes:
+          - "{{ immich_dir }}/postgres:/var/lib/postgresql/data"
+      no_log: true
+
+    - name: Deploy Immich Valkey
+      community.docker.docker_container:
+        name: immich_redis
+        image: "{{ immich_valkey_image }}"
+        state: healthy
+        restart_policy: always
+        pull: missing
+
+        networks:
+          - name: immich
+            aliases:
+              - redis
+
+        healthcheck:
+          test:
+            - CMD-SHELL
+            - redis-cli ping | grep -q PONG || exit 1
+
+        volumes:
+          - "{{ immich_dir }}/valkey:/data"
+
+    - name: Deploy Immich Machine Learning
+      community.docker.docker_container:
+        name: immich_machine_learning
+        image: "ghcr.io/immich-app/immich-machine-learning:{{ immich_version }}-cuda"
+        state: healthy
+        restart_policy: always
+        pull: missing
+        healthy_wait_timeout: 300
+
+        networks:
+          - name: immich
+            aliases:
+              - immich-machine-learning
+
+        env:
+          TZ: Asia/Taipei
+          MACHINE_LEARNING_MODEL_REVISION: "v2"
+
+        volumes:
+          - "{{ immich_dir }}/model-cache:/cache"
+
+        device_requests:
+          - driver: nvidia
+            count: 1
+            capabilities:
+              - [gpu]
+
+    - name: Deploy Immich Server
+      community.docker.docker_container:
+        name: immich_server
+        image: "ghcr.io/immich-app/immich-server:{{ immich_version }}"
+        state: healthy
+        restart_policy: always
+        pull: missing
+        healthy_wait_timeout: 300
+
+        networks:
+          - name: immich
+            aliases:
+              - immich-server
+
+        published_ports:
+          - "2283:2283"
+
+        env:
+          TZ: Asia/Taipei
+          DB_HOSTNAME: database
+          DB_USERNAME: "{{ immich_db_username }}"
+          DB_PASSWORD: "{{ immich_db_password }}"
+          DB_DATABASE_NAME: "{{ immich_db_name }}"
+          REDIS_HOSTNAME: redis
+
+        volumes:
+          - "{{ immich_dir }}/library:/data"
+          - "{{ immich_pictures_dir }}:/mnt/pictures:rw"
+          - /etc/localtime:/etc/localtime:ro
+
+        device_requests:
+          - driver: nvidia
+            count: 1
+            capabilities:
+              - [gpu, compute, video]
+      no_log: true

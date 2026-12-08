@@ -71,6 +71,7 @@
               webui.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
               share.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
               adm.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
+              immich.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
 
               ; LAN Glances
               ms01.glances.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
@@ -87,6 +88,7 @@
               share.{{ service_domain }}.{{ tailscale_domain }}. 300 IN CNAME proxy.{{ service_domain }}.{{ tailscale_domain }}.
               adm.{{ service_domain }}.{{ tailscale_domain }}. 300 IN CNAME proxy.{{ service_domain }}.{{ tailscale_domain }}.
               adm-offsite.{{ service_domain }}.{{ tailscale_domain }}. 300 IN CNAME proxy.{{ service_domain }}.{{ tailscale_domain }}.
+              immich.{{ service_domain }}.{{ tailscale_domain }}. 300 IN CNAME proxy.{{ service_domain }}.{{ tailscale_domain }}.
 
               ; Tailscale Glances
               ms01.glances.{{ service_domain }}.{{ tailscale_domain }}. 300 IN CNAME proxy.{{ service_domain }}.{{ tailscale_domain }}.
