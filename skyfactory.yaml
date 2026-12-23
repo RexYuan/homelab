@@ -1,0 +1,137 @@
+
+---
+- name: Set up SkyFactory on MS-01
+  hosts: ms01
+  become: true
+
+  vars_files:
+    - common.yaml
+
+  vars:
+    skyfactory_dir: /home/rex/homelab/skyfactory
+    skyfactory_version: "5.0.8"
+    skyfactory_file_id: "6290684"
+    skyfactory_image: "itzg/minecraft-server:java17"
+    skyfactory_tailscale_image: "tailscale/tailscale:stable"
+
+  tasks:
+    - name: Create SkyFactory directories
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: rex
+        group: rex
+        mode: "0755"
+      loop:
+        - "{{ skyfactory_dir }}"
+        - "{{ skyfactory_dir }}/data"
+        - "{{ skyfactory_dir }}/downloads"
+
+    - name: Create SkyFactory Tailscale directory
+      file:
+        path: "{{ skyfactory_dir }}/tailscale"
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: Pull stable Tailscale image
+      community.docker.docker_image_pull:
+        name: "{{ skyfactory_tailscale_image }}"
+        pull: always
+
+    - name: Check SkyFactory Tailscale configuration
+      community.docker.docker_container: &skyfactory_tailscale
+        name: skyfactory-tailscale
+        image: "{{ skyfactory_tailscale_image }}"
+        state: started
+        restart_policy: always
+        pull: never
+        capabilities:
+          - NET_ADMIN
+          - NET_RAW
+        devices:
+          - /dev/net/tun:/dev/net/tun
+        volumes:
+          - "{{ skyfactory_dir }}/tailscale:/var/lib/tailscale"
+        env:
+          TS_HOSTNAME: "svc-skyfactory"
+          TS_STATE_DIR: "/var/lib/tailscale"
+          TS_USERSPACE: "false"
+          TS_AUTH_ONCE: "true"
+          TS_EXTRA_ARGS: "--accept-routes=false --accept-dns=false"
+          TS_DEBUG_FIREWALL_MODE: "nftables"
+          TZ: "Asia/Taipei"
+        log_driver: json-file
+        log_options:
+          max-size: "10m"
+          max-file: "3"
+      check_mode: true
+      register: skyfactory_tailscale_check
+
+    - name: Remove SkyFactory before Tailscale recreation
+      community.docker.docker_container:
+        name: skyfactory
+        state: absent
+        stop_timeout: 210
+        timeout: 300
+      when: skyfactory_tailscale_check.changed
+
+    - name: Run SkyFactory Tailscale
+      community.docker.docker_container: *skyfactory_tailscale
+
+    - name: Run SkyFactory
+      community.docker.docker_container:
+        name: skyfactory
+        image: "{{ skyfactory_image }}"
+        state: started
+        restart_policy: always
+        pull: missing
+        stop_timeout: 210
+        timeout: 300
+        tty: true
+        interactive: true
+        network_mode: "container:skyfactory-tailscale"
+        volumes:
+          - "{{ skyfactory_dir }}/data:/data"
+          - "{{ skyfactory_dir }}/downloads:/downloads"
+        env:
+          EULA: "TRUE"
+          MODPACK_PLATFORM: "AUTO_CURSEFORGE"
+          CF_SLUG: "skyfactory-5"
+          CF_FILE_ID: "{{ skyfactory_file_id }}"
+
+          UID: "1000"
+          GID: "1000"
+          TZ: "Asia/Taipei"
+
+          INIT_MEMORY: "8G"
+          MAX_MEMORY: "32G"
+
+          MOTD: "SkyFactory"
+          MAX_PLAYERS: "24"
+          VIEW_DISTANCE: "10"
+          SIMULATION_DISTANCE: "6"
+
+          MODE: "survival"
+          DIFFICULTY: "normal"
+          PVP: "FALSE"
+          ALLOW_FLIGHT: "TRUE"
+          SPAWN_PROTECTION: "0"
+
+          ONLINE_MODE: "TRUE"
+          ENABLE_WHITELIST: "TRUE"
+          ENFORCE_WHITELIST: "TRUE"
+          ENABLE_RCON: "TRUE"
+          ENABLE_QUERY: "FALSE"
+
+          ENABLE_AUTOPAUSE: "FALSE"
+          ENABLE_AUTOSTOP: "FALSE"
+          PLAYER_IDLE_TIMEOUT: "0"
+
+          STOP_DURATION: "180"
+
+        log_driver: json-file
+        log_options:
+          max-size: "50m"
+          max-file: "5"
