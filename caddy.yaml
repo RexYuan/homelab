@@ -11,6 +11,13 @@
     caddy_version: "2.11.7"
 
   tasks:
+    - name: Create Caddy bridge
+      community.docker.docker_network:
+        name: homelab-caddy
+        driver: bridge
+        state: present
+        appends: true
+
     - name: Create Caddy directories
       file:
         path: "{{ item }}"
@@ -30,6 +37,11 @@
         owner: rex
         group: rex
         mode: "0644"
+        validate: >-
+          docker run --rm --network none
+          -v %s:/etc/caddy/Caddyfile:ro
+          caddy:{{ caddy_version }}-alpine
+          caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
         content: |
           http://temps.{{ service_domain }}, http://temps.{{ service_domain }}.{{ tailscale_domain }} {
               reverse_proxy {{ ms01_ip }}:8765
@@ -88,7 +100,13 @@
         restart_policy: unless-stopped
         pull: missing
         recreate: "{{ caddy_config.changed }}"
-        network_mode: host
+        networks:
+          - name: homelab-caddy
+
+        # Keep IPv4 and IPv6 wildcard listeners without binding a late VPN address.
+        default_host_ip: ""
+        published_ports:
+          - "80:80/tcp"
 
         env:
           TZ: Asia/Taipei

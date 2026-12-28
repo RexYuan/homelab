@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="338" viewBox="0 0 840 338"
+     role="img" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">Docker tried to bind a LAN port before IPv4 was ready</title>
+  <desc id="desc">On December 22, Local Content Share failed at 67.30 seconds. The address became available at 155.23 seconds, about 88 seconds later. Rows show event order, with elapsed time printed on the left.</desc>
+  <defs>
+    <style>
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      rect { stroke-width: 1.6 }
+      .paper { fill: #101a29 }
+      .heading { font-size: 16px; letter-spacing: 1px; fill: #b2c7df }
+      .sky { fill: #a7caff }
+      .mint { fill: #7ce2cb }
+      .gold { fill: #ffc473 }
+      .line { fill: none; stroke: #95acc5; stroke-width: 2 }
+      .start { text-anchor: start }
+      .end { text-anchor: end }
+      .event { font-weight: 500 }
+      .time { font-variant-numeric: tabular-nums }
+      .delta { font-size: 22px }
+      .symbol { fill: none; stroke: #101a29; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+  </defs>
+  <rect class="paper" x="0" y="0" width="840" height="338" rx="14"/>
+  <g id="journal">
+    <text class="heading end" x="140" y="34">BOOT TIME</text>
+    <text class="heading start" x="218" y="34">EVENT</text>
+    <path class="line" d="M182 66V292"/>
+  </g>
+  <g id="dhcp">
+    <text class="end time sky" x="140" y="73">24.23 s</text>
+    <text class="start event" x="218" y="73">DHCPv4 starts on bond0</text>
+    <circle cx="182" cy="67" r="6" fill="#91baff"/>
+  </g>
+  <g id="activation">
+    <text class="end time sky" x="140" y="118">65.55 s</text>
+    <text class="start event" x="218" y="118">NetworkManager reports startup complete</text>
+    <circle cx="182" cy="112" r="6" fill="#91baff"/>
+  </g>
+  <g id="docker">
+    <text class="end time sky" x="140" y="163">65.56 s</text>
+    <text class="start event" x="218" y="163">Docker startup begins</text>
+    <circle cx="182" cy="157" r="6" fill="#91baff"/>
+  </g>
+  <g id="bind">
+    <text class="end time gold" x="140" y="208">66.50 s</text>
+    <text class="start event" x="218" y="208">LAN port bind fails</text>
+    <path d="M182 192l10 10-10 10-10-10Z" fill="#ffc473"/>
+    <path class="symbol" d="M179 199l6 6m0-6-6 6"/>
+  </g>
+  <g id="failure">
+    <text class="end time gold" x="140" y="253">67.30 s</text>
+    <text class="start event" x="218" y="253">Local Content Share fails to start</text>
+    <path d="M182 237l10 10-10 10-10-10Z" fill="#ffc473"/>
+    <path class="symbol" d="M179 244l6 6m0-6-6 6"/>
+  </g>
+  <g id="address">
+    <text class="end time mint" x="140" y="298">155.23 s</text>
+    <text class="start event" x="218" y="298">Reserved IPv4 becomes available</text>
+    <circle cx="182" cy="292" r="10" fill="#7ce2cb"/>
+    <path class="symbol" d="M177 292l3 3 7-7"/>
+  </g>
+  <g id="delay">
+    <path d="M614 247H636Q642 247 642 253V286Q642 292 636 292H614" stroke="#ffc473" stroke-width="2.2" fill="none"/>
+    <text class="delta gold" x="721" y="276">+88 s</text>
+  </g>
+</svg>

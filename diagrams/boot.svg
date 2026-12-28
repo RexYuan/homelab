@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="862" viewBox="0 0 840 862"
+     role="img" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">MS-01 boot and Docker address check</title>
+  <desc id="desc">NetworkManager negotiates LACP and DHCP. After wait-online and network-online.target, Docker checks bond0 for its reserved IPv4. A missing address causes one-second polling for up to 90 seconds. After a timeout systemd retries the pre-start check after two seconds, subject to rate limits. Only success allows Docker to restore containers. Verify services manually.</desc>
+  <defs>
+    <style>
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      rect { stroke-width: 1.6 }
+      .paper { fill: #101a29 }
+      .base { fill: #1b2c42; stroke: #506986 }
+      .blue { fill: #212f51; stroke: #5e83bf }
+      .teal { fill: #113c3e; stroke: #35998e }
+      .amber { fill: #3e3023; stroke: #ad7941 }
+      .label { font-size: 16px; font-weight: 600; fill: #ccdbee }
+      .sky { fill: #a7caff }
+      .mint { fill: #7ce2cb }
+      .gold { fill: #ffc473 }
+      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
+      .warn { fill: none; stroke: #f0b461; stroke-width: 2.2; marker-end: url(#warn-tip) }
+      .poll { fill: none; stroke: #98bdff; stroke-width: 2.2; marker-end: url(#poll-tip) }
+      #decision rect { stroke-dasharray: 6 4; stroke: #98bdff }
+      #decision text, #wait-online text, #success text { font-size: 17px }
+      #retry rect, #timeout rect { stroke: #ad7941; fill: #302821 }
+      #missing rect { stroke: #5e83bf; fill: #192742 }
+      #ready rect { stroke: #35998e; fill: #113c3e }
+    </style>
+    <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+    </marker>
+    <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+    </marker>
+    <marker id="warn-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#f0b461"/>
+    </marker>
+    <marker id="poll-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#98bdff"/>
+    </marker>
+  </defs>
+  <rect class="paper" x="0" y="0" width="840" height="862" rx="14"/>
+  <g id="host-startup">
+    <path class="wire" d="M440 74V113"/>
+    <path class="wire" d="M394 174V185Q394 195 384 195H172Q162 195 162 205V215"/>
+    <path class="wire" d="M162 276V315"/>
+    <path class="wire" d="M162 376V479"/>
+    <path class="wire" d="M284 510H301Q311 510 311 500V256Q311 246 321 246H361"/>
+  </g>
+  <g id="address-test">
+    <path class="poll" d="M486 276V286Q486 296 496 296H580Q590 296 590 306V315"/>
+    <path class="poll" d="M658 174V315"/>
+    <path class="poll" d="M732 316V175"/>
+  </g>
+  <g id="timeout-restart">
+    <path class="warn" d="M702 376V479"/>
+    <path class="warn" d="M598 510H585Q575 510 575 500V430Q575 420 565 420H356Q346 420 346 410V306Q346 296 356 296H398Q408 296 408 286V277"/>
+  </g>
+  <g id="success-path">
+    <path d="M436 412V428" stroke="#101a29" stroke-width="12"/>
+    <path class="pass" d="M619 376V388Q619 398 609 398H446Q436 398 436 408V479"/>
+    <path class="pass" d="M436 540V583"/>
+    <path class="pass" d="M436 644V683"/>
+    <path class="pass" d="M436 744V783"/>
+  </g>
+  <g id="boot">
+    <rect class="base" x="360" y="14" width="160" height="60" rx="9"/>
+    <text x="440" y="50">Linux boots</text>
+  </g>
+  <g id="manager">
+    <rect class="base" x="314" y="114" width="252" height="60" rx="9"/>
+    <text x="440" y="150">NetworkManager starts</text>
+  </g>
+  <g id="wait">
+    <rect class="blue" x="600" y="114" width="190" height="60" rx="9"/>
+    <text x="695" y="150">Wait one second</text>
+  </g>
+  <g id="bond">
+    <rect class="base" x="25" y="216" width="274" height="60" rx="9"/>
+    <text x="162" y="252">LACP and DHCPv4</text>
+  </g>
+  <g id="guard">
+    <rect class="blue" x="362" y="216" width="248" height="60" rx="9"/>
+    <text x="486" y="252">Docker ExecStartPre</text>
+  </g>
+  <g id="wait-online">
+    <rect class="base" x="28" y="316" width="268" height="60" rx="9"/>
+    <text x="162" y="352">NetworkManager-wait-online</text>
+  </g>
+  <g id="decision">
+    <rect class="blue" x="514" y="316" width="292" height="60" rx="9"/>
+    <text x="660" y="352">Reserved LAN IPv4 assigned?</text>
+  </g>
+  <g id="missing">
+    <rect class="paper" x="706" y="231" width="52" height="30" rx="15"/>
+    <text class="label sky" x="732" y="251.5">No</text>
+  </g>
+  <g id="ready">
+    <rect class="paper" x="410" y="436" width="52" height="30" rx="15"/>
+    <text class="label mint" x="436" y="456.5">Yes</text>
+  </g>
+  <g id="timeout">
+    <rect class="paper" x="640" y="421" width="124" height="30" rx="15"/>
+    <text class="label gold" x="702" y="441.5">90 s timeout</text>
+  </g>
+  <g id="retry">
+    <rect class="paper" x="519" y="437" width="112" height="30" rx="15"/>
+    <text class="label gold" x="575" y="457.5">Retry in 2 s</text>
+  </g>
+  <g id="target">
+    <rect class="base" x="40" y="480" width="244" height="60" rx="9"/>
+    <text x="162" y="516">network-online.target</text>
+  </g>
+  <g id="success">
+    <rect class="teal" x="326" y="480" width="220" height="60" rx="9"/>
+    <text x="436" y="516">Address check passes</text>
+  </g>
+  <g id="failure">
+    <rect class="amber" x="598" y="480" width="208" height="60" rx="9"/>
+    <text x="702" y="516">Address check fails</text>
+  </g>
+  <g id="start">
+    <rect class="teal" x="342" y="584" width="188" height="60" rx="9"/>
+    <text x="436" y="620">Docker starts</text>
+  </g>
+  <g id="restore">
+    <rect class="teal" x="323" y="684" width="226" height="60" rx="9"/>
+    <text x="436" y="720">Restore containers</text>
+  </g>
+  <g id="verify">
+    <rect class="base" x="304" y="784" width="264" height="60" rx="9"/>
+    <text x="436" y="820">Manual health checks</text>
+  </g>
+</svg>

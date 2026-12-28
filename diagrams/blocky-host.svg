@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360"
+     role="img" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">Blocky in host mode on MS-01</title>
+  <desc id="desc">LAN and tailnet clients query two IP addresses on MS-01. Blocky uses freeBind to open both DNS sockets even when the tailnet IP is absent.</desc>
+  <defs>
+    <style>
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      rect { stroke-width: 1.6 }
+      .paper { fill: #101a29 }
+      .base { fill: #1b2c42; stroke: #506986 }
+      .teal { fill: #113c3e; stroke: #35998e }
+      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
+      .label { font-size: 16px; font-weight: 600; fill: #ccdbee }
+      .heading { font-size: 16px; letter-spacing: 1px; fill: #b2c7df }
+      .mint { fill: #7ce2cb }
+      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
+    </style>
+    <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+    </marker>
+  </defs>
+  <rect class="paper" x="0" y="0" width="420" height="360" rx="14"/>
+  <text class="heading" x="210" y="34">BEFORE · HOST MODE</text>
+  <g id="request-paths">
+    <path class="pass" d="M112 120V265"/>
+    <path class="pass" d="M308 120V265"/>
+  </g>
+  <g id="lan">
+    <rect class="base" x="24" y="54" width="176" height="66" rx="9"/>
+    <text x="112" y="83">LAN query</text>
+    <text class="detail" x="112" y="106">MS-01 LAN IP</text>
+  </g>
+  <g id="tailnet">
+    <rect class="base" x="220" y="54" width="176" height="66" rx="9"/>
+    <text x="308" y="83">Tailnet query</text>
+    <text class="detail" x="308" y="106">MS-01 tailnet IP</text>
+  </g>
+  <g id="host-sockets">
+    <text class="label mint" x="210" y="188">Specific IPs</text>
+    <text class="detail" x="210" y="211">LAN and VPN</text>
+  </g>
+  <g id="blocky">
+    <rect class="teal" x="24" y="266" width="372" height="66" rx="9"/>
+    <text x="210" y="295">Blocky · TCP + UDP 53</text>
+    <text class="detail mint" x="210" y="318">MS-01 host network · freeBind</text>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="282" viewBox="0 0 840 282"
+     role="img" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">Potential boot cycle if Docker waits for the VPN</title>
+  <desc id="desc">In this hypothetical configuration Docker waits for Tailscale. Tailscale may need public DNS. If the host resolver relies on Blocky, Blocky in turn needs Docker.</desc>
+  <defs>
+    <style>
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      rect { stroke-width: 1.6 }
+      .paper { fill: #101a29 }
+      .base { fill: #1b2c42; stroke: #506986 }
+      .amber { fill: #3e3023; stroke: #ad7941 }
+      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
+      .gold { fill: #ffc473 }
+      .optional { stroke-dasharray: 6 6 }
+      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .warn { fill: none; stroke: #f0b461; stroke-width: 2.2; marker-end: url(#warn-tip) }
+    </style>
+    <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+    </marker>
+    <marker id="warn-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#f0b461"/>
+    </marker>
+  </defs>
+  <rect class="paper" x="0" y="0" width="840" height="282" rx="14"/>
+  <g id="dependencies">
+    <path class="warn" d="M352 60H487"/>
+    <path class="warn optional" d="M638 93V188"/>
+    <path class="wire" d="M488 222H353"/>
+    <path class="wire" d="M202 189V94"/>
+  </g>
+  <g id="docker">
+    <rect class="amber" x="52" y="27" width="300" height="66" rx="9"/>
+    <text x="202" y="56">Docker</text>
+    <text class="detail gold" x="202" y="79">Waits for VPN</text>
+  </g>
+  <g id="vpn">
+    <rect class="amber" x="488" y="27" width="300" height="66" rx="9"/>
+    <text x="638" y="56">Tailscale</text>
+    <text class="detail gold" x="638" y="79">May need public DNS</text>
+  </g>
+  <g id="host">
+    <rect class="base" x="488" y="189" width="300" height="66" rx="9"/>
+    <text x="638" y="218">Host resolver</text>
+    <text class="detail" x="638" y="241">Uses local Blocky</text>
+  </g>
+  <g id="dns">
+    <rect class="base" x="52" y="189" width="300" height="66" rx="9"/>
+    <text x="202" y="218">Blocky</text>
+    <text class="detail" x="202" y="241">Runs in Docker</text>
+  </g>
+  <g id="risk">
+    <text class="gold" x="420" y="137">Potential boot cycle</text>
+    <text class="detail" x="420" y="160">Arrows point to prerequisites</text>
+  </g>
+</svg>

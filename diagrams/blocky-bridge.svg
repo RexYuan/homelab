@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360"
+     role="img" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">DNS paths through homelab-blocky</title>
+  <desc id="desc">Docker publishes DNS only on the LAN IP. A separate svc-blocky sidecar forwards tailnet queries. The dashed bridge contains both containers. Blocky listens on TCP and UDP 53 without freeBind.</desc>
+  <defs>
+    <style>
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      rect { stroke-width: 1.6 }
+      .paper { fill: #101a29 }
+      .base { fill: #1b2c42; stroke: #506986 }
+      .blue { fill: #212f51; stroke: #5e83bf }
+      .teal { fill: #113c3e; stroke: #35998e }
+      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
+      .heading { font-size: 16px; letter-spacing: 1px; fill: #b2c7df }
+      .sky { fill: #a7caff }
+      .mint { fill: #7ce2cb }
+      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
+      .bridge { fill: none; stroke: #95acc5; stroke-width: 1.6; stroke-dasharray: 6 5; stroke-linecap: round }
+    </style>
+    <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+    </marker>
+    <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+    </marker>
+  </defs>
+  <rect class="paper" x="0" y="0" width="420" height="360" rx="14"/>
+  <text class="heading sky" x="210" y="34">AFTER · BRIDGE + SIDECAR</text>
+  <path class="bridge" d="M298 146H222Q210 146 210 158V242Q210 252 200 252H122 M102 252H24Q12 252 12 264V332Q12 344 24 344H396Q408 344 408 332V158Q408 146 396 146H318"/>
+  <g id="request-paths">
+    <path class="wire" d="M112 120V157"/>
+    <path class="wire" d="M308 120V157"/>
+    <path class="pass" d="M112 224V265"/>
+    <path class="pass" d="M308 224V265"/>
+  </g>
+  <g id="lan">
+    <rect class="base" x="24" y="54" width="176" height="66" rx="9"/>
+    <text x="112" y="83">LAN query</text>
+    <text class="detail" x="112" y="106">MS-01 LAN IP</text>
+  </g>
+  <g id="tailnet">
+    <rect class="base" x="220" y="54" width="176" height="66" rx="9"/>
+    <text x="308" y="83">Tailnet query</text>
+    <text class="detail" x="308" y="106">svc-blocky IP</text>
+  </g>
+  <g id="publish">
+    <rect class="blue" x="24" y="158" width="176" height="66" rx="9"/>
+    <text x="112" y="187">Docker port</text>
+    <text class="detail sky" x="112" y="210">LAN only · 53</text>
+  </g>
+  <g id="sidecar">
+    <rect class="blue" x="220" y="158" width="176" height="66" rx="9"/>
+    <text x="308" y="187">Tailscale sidecar</text>
+    <text class="detail sky" x="308" y="210">Forwards to Blocky</text>
+  </g>
+  <g id="blocky">
+    <rect class="teal" x="24" y="266" width="372" height="66" rx="9"/>
+    <text x="210" y="295">Blocky · TCP + UDP 53</text>
+    <text class="detail mint" x="210" y="318">homelab-blocky · no freeBind</text>
+  </g>
+</svg>

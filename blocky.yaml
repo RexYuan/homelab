@@ -9,8 +9,20 @@
   vars:
     blocky_dir: /home/rex/homelab/blocky
     blocky_version: "v0.35.0"
+    blocky_ip: "172.22.53.2"
+    blocky_tailscale_image: "tailscale/tailscale:stable"
 
   tasks:
+    - name: Create Blocky bridge
+      community.docker.docker_network:
+        name: homelab-blocky
+        driver: bridge
+        ipam_config:
+          - subnet: 172.22.53.0/28
+        state: present
+        appends: true
+      tags: [sidecar]
+
     - name: Create Blocky directory
       file:
         path: "{{ blocky_dir }}"
@@ -25,6 +37,10 @@
         owner: rex
         group: rex
         mode: "0644"
+        validate: >-
+          docker run --rm --network none
+          -v %s:/app/config.yml:ro
+          spx01/blocky:{{ blocky_version }} validate -c /app/config.yml
         content: |
           upstreams:
             groups:
@@ -77,7 +93,6 @@
               ms01.glances.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
               faex1.glances.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
               flashstor.glances.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
-              flashstor-offsite.glances.{{ service_domain }}. 300 IN CNAME proxy.{{ service_domain }}.
 
               ; Tailscale reverse proxy
               proxy.{{ service_domain }}.{{ tailscale_domain }}. 300 IN A {{ ms01_tailscale_ip }}
@@ -97,10 +112,7 @@
               flashstor-offsite.glances.{{ service_domain }}.{{ tailscale_domain }}. 300 IN CNAME proxy.{{ service_domain }}.{{ tailscale_domain }}.
 
           ports:
-            dns:
-              - "{{ ms01_ip }}:53"
-              - "{{ ms01_tailscale_ip }}:53"
-            freeBind: true
+            dns: 53
       register: blocky_config
 
     - name: Deploy Blocky
@@ -111,10 +123,57 @@
         restart_policy: unless-stopped
         pull: missing
         recreate: "{{ blocky_config.changed }}"
-        network_mode: host
+        networks:
+          - name: homelab-blocky
+            ipv4_address: "{{ blocky_ip }}"
+        published_ports:
+          - "{{ ms01_ip }}:53:53/udp"
+          - "{{ ms01_ip }}:53:53/tcp"
 
         env:
           TZ: Asia/Taipei
 
         volumes:
           - "{{ blocky_dir }}/config.yml:/app/config.yml:ro"
+
+    # Keep LAN DNS independent of sidecar startup and authentication.
+    - name: Create Blocky Tailscale state directory
+      become: true
+      file:
+        path: "{{ blocky_dir }}/tailscale"
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+      tags: [sidecar]
+
+    - name: Deploy Blocky Tailscale sidecar
+      community.docker.docker_container:
+        name: blocky-tailscale
+        image: "{{ blocky_tailscale_image }}"
+        state: started
+        restart_policy: unless-stopped
+        pull: missing
+        networks:
+          - name: homelab-blocky
+            ipv4_address: "172.22.53.3"
+        capabilities:
+          - NET_ADMIN
+          - NET_RAW
+        devices:
+          - /dev/net/tun:/dev/net/tun
+        sysctls:
+          net.ipv4.ip_forward: "1"
+        volumes:
+          - "{{ blocky_dir }}/tailscale:/var/lib/tailscale"
+        env:
+          TS_HOSTNAME: "svc-blocky"
+          TS_STATE_DIR: "/var/lib/tailscale"
+          TS_AUTH_ONCE: "true"
+          TS_BOOT_TIMEOUT: "10m"
+          TS_USERSPACE: "false"
+          TS_DEST_IP: "{{ blocky_ip }}"
+          TS_EXTRA_ARGS: "--accept-routes=false --accept-dns=false"
+          TS_DEBUG_FIREWALL_MODE: "nftables"
+          TZ: Asia/Taipei
+      tags: [sidecar]

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="304" viewBox="0 0 840 304"
+     role="img" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">Docker requires the reserved LAN address</title>
+  <desc id="desc">NetworkManager obtains the reserved IPv4 address. The pre-start check releases Docker, which restores containers. Host Tailscale starts independently. Docker restores both Blocky and its separate Tailscale sidecar. Only remote access needs the corresponding VPN endpoint.</desc>
+  <defs>
+    <style>
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      rect { stroke-width: 1.6 }
+      .paper { fill: #101a29 }
+      .base { fill: #1b2c42; stroke: #506986 }
+      .blue { fill: #212f51; stroke: #5e83bf }
+      .teal { fill: #113c3e; stroke: #35998e }
+      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
+      .heading { font-size: 16px; letter-spacing: 1px; fill: #b2c7df }
+      .sky { fill: #a7caff }
+      .mint { fill: #7ce2cb }
+      .optional { stroke-dasharray: 6 6 }
+      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
+    </style>
+    <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+    </marker>
+    <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+    </marker>
+  </defs>
+  <rect class="paper" x="0" y="0" width="840" height="304" rx="14"/>
+  <g id="lan-requirement">
+    <path class="pass" d="M145 131V202"/>
+    <path class="pass" d="M258 236H273Q282 236 282 227V107Q282 98 291 98H306"/>
+    <path class="pass" d="M420 131V202"/>
+  </g>
+  <g id="optional-access">
+    <path class="wire optional" d="M695 131V202"/>
+    <path class="wire optional" d="M533 236H581"/>
+  </g>
+  <g id="lanes">
+    <text class="heading" x="145" y="38">LAN</text>
+    <text class="heading" x="420" y="38">DOCKER</text>
+    <text class="heading" x="695" y="38">TAILSCALE</text>
+  </g>
+  <g id="manager">
+    <rect class="base" x="32" y="65" width="226" height="66" rx="9"/>
+    <text x="145" y="94">NetworkManager</text>
+    <text class="detail" x="145" y="117">LACP + DHCPv4</text>
+  </g>
+  <g id="guard">
+    <rect class="blue" x="307" y="65" width="226" height="66" rx="9"/>
+    <text x="420" y="94">Pre-start check</text>
+    <text class="detail sky" x="420" y="117">Exact LAN address</text>
+  </g>
+  <g id="vpn">
+    <rect class="base" x="582" y="65" width="226" height="66" rx="9"/>
+    <text x="695" y="94">Host Tailscale</text>
+    <text class="detail" x="695" y="117">Independent startup</text>
+  </g>
+  <g id="address">
+    <rect class="teal" x="32" y="203" width="226" height="66" rx="9"/>
+    <text x="145" y="232">LAN IPv4</text>
+    <text class="detail mint" x="145" y="255">Reserved address</text>
+  </g>
+  <g id="daemon">
+    <rect class="teal" x="307" y="203" width="226" height="66" rx="9"/>
+    <text x="420" y="232">Docker daemon</text>
+    <text class="detail mint" x="420" y="255">Restore containers</text>
+  </g>
+  <g id="remote">
+    <rect class="base" x="582" y="203" width="226" height="66" rx="9"/>
+    <text x="695" y="232">Remote access</text>
+    <text class="detail" x="695" y="255">HTTP host · DNS sidecar</text>
+  </g>
+</svg>

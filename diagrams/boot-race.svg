@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="625" viewBox="0 0 456 500"
+     role="img" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">The same slow DHCP lease with and without Docker’s startup guard</title>
+  <desc id="desc">Read down each column. On December 22 Docker tried to bind Share’s port 8080 at 66.50 seconds, before the LAN address was assigned at 155.23 seconds. Share stayed stopped. The right column illustrates the same delay with the current guard. Even if wait-online finishes early, systemd holds Docker until the reserved address appears on bond0. Only then can Docker publish port 8080.</desc>
+  <defs>
+    <style>
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      .paper { fill: #101a29 }
+      .head { letter-spacing: 1px; fill: #b2c7df }
+      .detail { font-size: 17.5px; font-weight: 500; fill: #c2d3e7 }
+      .gold { fill: #ffc473 }
+      .mint { fill: #7ce2cb }
+      .sky { fill: #a7caff }
+      .base { fill: #1b2c42; stroke: #506986 }
+      .amber { fill: #3e3023; stroke: #ad7941 }
+      .blue { fill: #212f51; stroke: #5e83bf }
+      .teal { fill: #113c3e; stroke: #35998e }
+      rect { stroke-width: 1.6 }
+      .flow, .pass, .retry { fill: none; stroke-width: 2.2 }
+      .flow { stroke: #95acc5; marker-end: url(#arrow) }
+      .pass { stroke: #58d6ba; marker-end: url(#go) }
+      .retry { stroke: #98bdff; marker-end: url(#again) }
+      .tick { stroke: #101a29; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#95acc5" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="again" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#98bdff" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="go" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#58d6ba" d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  <rect class="paper" width="456" height="500" rx="14"/>
+  <g id="same-delay">
+    <text class="head" x="116" y="32">BEFORE</text>
+    <text class="head" x="340" y="32">NOW</text>
+    <text class="detail" x="116" y="55">Dec 22 boot log</text>
+    <text class="detail" x="340" y="55">Same delay, illustrated</text>
+    <rect class="base" x="16" y="76" width="424" height="46" rx="9"/>
+    <text x="228" y="105">DHCP still pending · no LAN IPv4 yet</text>
+  </g>
+  <g id="early-start">
+    <path class="flow" d="M116 122V147"/>
+    <text x="116" y="167">Docker starts</text>
+    <text class="detail" x="116" y="190">65.56 s · “online”</text>
+    <path class="flow" d="M116 200V223"/>
+    <rect class="amber" x="16" y="224" width="200" height="66" rx="9"/>
+    <text class="gold" x="116" y="251">Can’t open port 8080</text>
+    <text class="detail" x="116" y="275">66.50 s · IP missing</text>
+    <path d="M116 290V315" stroke="#ffc473" stroke-width="2.2"/>
+    <path fill="#ffc473" d="M116 298l12 12-12 12-12-12Z"/>
+    <path class="tick" d="M112 306l8 8m0-8-8 8"/>
+  </g>
+  <g id="guard">
+    <path class="flow" d="M340 122V147"/>
+    <text x="340" y="167">Docker waits</text>
+    <text class="detail" x="340" y="190">Even if “online”</text>
+    <path class="flow" d="M340 200V223"/>
+    <rect class="blue" x="240" y="224" width="200" height="66" rx="9"/>
+    <text class="sky" x="340" y="251">Guard checks bond0</text>
+    <text x="340" y="275">Reserved IP missing</text>
+    <path class="retry" d="M420 290V306Q420 314 412 314H268Q260 314 260 306V291"/>
+    <rect class="paper" x="276" y="300" width="128" height="26"/>
+    <text class="detail sky" x="340" y="320">Poll every 1 s</text>
+  </g>
+  <g id="address-assigned">
+    <rect class="teal" x="16" y="342" width="424" height="46" rx="9"/>
+    <text class="mint" x="228" y="371">155.23 s · bond0 gets the reserved IPv4</text>
+  </g>
+  <g id="stopped">
+    <text class="detail" x="116" y="422">No automatic retry</text>
+    <text class="gold" x="116" y="449">Share stays down</text>
+    <text class="detail" x="116" y="474">Caddy returns 502</text>
+  </g>
+  <g id="safe-start">
+    <path class="pass" d="M340 388V413"/>
+    <rect class="teal" x="240" y="414" width="200" height="66" rx="9"/>
+    <text class="mint" x="340" y="441">Docker starts</text>
+    <text x="340" y="465">Opens port 8080</text>
+  </g>
+</svg>
