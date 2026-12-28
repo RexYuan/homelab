@@ -4,25 +4,42 @@
   <desc id="desc">Docker maps MS-01 port 80 to port 80 on Caddy’s private IP on homelab-caddy. For both share names, Caddy connects separately to MS-01’s LAN address on port 8080. Docker forwards this to Local Content Share on the default bridge.</desc>
   <defs>
     <style>
-      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      :root {
+        --paper: #f7f9fc; --ink: #18293c; --secondary: #40556e;
+        --stroke: #465f79; --base: #ffffff; --edge: #859ab1;
+        --blue: #eaf1ff; --azure: #4878bb; --sky: #194e9b;
+        --teal: #e3f7f2; --green: #148273; --mint: #046459;
+        --flow: #087568;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101a29; --ink: #f2f6ff; --secondary: #c2d3e7;
+          --stroke: #a4bbd3; --base: #1b2c42; --edge: #66829f;
+          --blue: #212f51; --azure: #709ae0; --sky: #acccff;
+          --teal: #113c3e; --green: #46b7a7; --mint: #82ead3;
+          --flow: #65dcc1;
+        }
+      }
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: var(--ink) }
       rect { stroke-width: 1.6 }
-      .paper { fill: #101a29 }
-      .base { fill: #1b2c42; stroke: #506986 }
-      .blue { fill: #212f51; stroke: #5e83bf }
-      .teal { fill: #113c3e; stroke: #35998e }
-      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
-      .heading { font-size: 16px; letter-spacing: 1px; fill: #b2c7df }
-      .sky { fill: #a7caff }
-      .mint { fill: #7ce2cb }
-      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
-      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
-      .bridge { fill: none; stroke: #95acc5; stroke-width: 1.6; stroke-dasharray: 6 5; stroke-linecap: round }
+      .paper { fill: var(--paper) }
+      .base { fill: var(--base); stroke: var(--edge) }
+      .blue { fill: var(--blue); stroke: var(--azure) }
+      .teal { fill: var(--teal); stroke: var(--green) }
+      .detail { font-size: 16px; font-weight: 500; fill: var(--secondary) }
+      .heading { font-size: 16px; letter-spacing: 1px; fill: var(--secondary) }
+      .sky { fill: var(--sky) }
+      .mint { fill: var(--mint) }
+      .bridge { fill: none; stroke: var(--stroke); stroke-width: 1.6; stroke-dasharray: 6 5; stroke-linecap: round }
+      .line { fill: none; stroke: var(--stroke); stroke-width: 2 }
+      .wire { fill: none; stroke: var(--stroke); stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: var(--flow); stroke-width: 2.2; marker-end: url(#pass-tip) }
     </style>
     <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--stroke)"/>
     </marker>
     <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--flow)"/>
     </marker>
   </defs>
   <rect class="paper" width="420" height="656" rx="14"/>
@@ -50,15 +67,19 @@
       <path class="bridge" d="M200 258H36Q24 258 24 270V402Q24 414 36 414H200 M220 414H384Q396 414 396 402V270Q396 258 384 258H220"/>
       <path class="pass" d="M210 240V276"/>
       <rect class="base" x="46" y="277" width="328" height="38" rx="7"/>
-      <text class="detail" x="210" y="301">Virtual switch · homelab-caddy</text>
+      <g transform="translate(79 286)" fill="none" stroke="var(--stroke)" stroke-width="1.8" stroke-linejoin="round">
+        <rect width="46" height="20" rx="4"/>
+        <path d="M6 6h8v6h-2v2H8v-2H6Z M19 6h8v6h-2v2h-4v-2h-2Z M32 6h8v6h-2v2h-4v-2h-2Z"/>
+      </g>
+      <text x="242" y="302">homelab-caddy</text>
       <path class="pass" d="M210 315V340"/>
       <rect class="teal" x="46" y="341" width="328" height="54" rx="9"/>
       <text x="210" y="364">Caddy · port 80</text>
-      <text class="detail mint" x="210" y="384">Listens on its private IP</text>
+      <text class="detail mint" x="210" y="384">Listens on its bridge IP</text>
     </g>
   </g>
   <g id="caddy-to-share" transform="translate(0 40)">
-    <path d="M210 355V387" fill="none" stroke="#95acc5" stroke-width="2.2"/>
+    <path class="line" d="M210 355V387"/>
     <text class="heading" x="210" y="410">2 · CADDY TO SHARE</text>
     <path class="wire" d="M210 419V440"/>
     <rect class="blue" x="46" y="441" width="328" height="60" rx="9"/>

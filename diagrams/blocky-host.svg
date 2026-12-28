@@ -1,47 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360"
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="676" viewBox="0 0 420 676"
      role="img" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Blocky in host mode on MS-01</title>
   <desc id="desc">LAN and tailnet clients query two IP addresses on MS-01. Blocky uses freeBind to open both DNS sockets even when the tailnet IP is absent.</desc>
   <defs>
     <style>
-      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      :root {
+        --paper: #f7f9fc; --ink: #18293c; --secondary: #40556e;
+        --base: #ffffff; --edge: #859ab1; --blue: #eaf1ff;
+        --azure: #4878bb; --sky: #194e9b; --teal: #e3f7f2;
+        --green: #148273; --mint: #046459; --flow: #087568;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101a29; --ink: #f2f6ff; --secondary: #c2d3e7;
+          --base: #1b2c42; --edge: #66829f; --blue: #212f51;
+          --azure: #709ae0; --sky: #acccff; --teal: #113c3e;
+          --green: #46b7a7; --mint: #82ead3; --flow: #65dcc1;
+        }
+      }
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: var(--ink) }
       rect { stroke-width: 1.6 }
-      .paper { fill: #101a29 }
-      .base { fill: #1b2c42; stroke: #506986 }
-      .teal { fill: #113c3e; stroke: #35998e }
-      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
-      .label { font-size: 16px; font-weight: 600; fill: #ccdbee }
-      .heading { font-size: 16px; letter-spacing: 1px; fill: #b2c7df }
-      .mint { fill: #7ce2cb }
-      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
+      .paper { fill: var(--paper) }
+      .base { fill: var(--base); stroke: var(--edge) }
+      .blue { fill: var(--blue); stroke: var(--azure) }
+      .teal { fill: var(--teal); stroke: var(--green) }
+      .detail { font-size: 16px; font-weight: 500; fill: var(--secondary) }
+      .heading { font-size: 16px; letter-spacing: 1px; fill: var(--secondary) }
+      .sky { fill: var(--sky) }
+      .mint { fill: var(--mint) }
+      .pass { fill: none; stroke: var(--flow); stroke-width: 2.2; marker-end: url(#pass-tip) }
     </style>
     <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--flow)"/>
     </marker>
   </defs>
-  <rect class="paper" x="0" y="0" width="420" height="360" rx="14"/>
-  <text class="heading" x="210" y="34">BEFORE · HOST MODE</text>
-  <g id="request-paths">
-    <path class="pass" d="M112 120V265"/>
-    <path class="pass" d="M308 120V265"/>
-  </g>
+  <rect class="paper" width="420" height="676" rx="14"/>
+  <text class="heading sky" x="210" y="33">BEFORE · HOST NETWORK</text>
+  <text class="heading" x="210" y="69">1 · DNS QUERY PATHS</text>
   <g id="lan">
-    <rect class="base" x="24" y="54" width="176" height="66" rx="9"/>
-    <text x="112" y="83">LAN query</text>
-    <text class="detail" x="112" y="106">MS-01 LAN IP</text>
+    <rect class="base" x="24" y="86" width="176" height="66" rx="9"/>
+    <text x="112" y="114">LAN query</text>
+    <text class="detail" x="112" y="137">MS-01 LAN IP</text>
   </g>
-  <g id="tailnet">
-    <rect class="base" x="220" y="54" width="176" height="66" rx="9"/>
-    <text x="308" y="83">Tailnet query</text>
-    <text class="detail" x="308" y="106">MS-01 tailnet IP</text>
+  <g id="vpn">
+    <rect class="base" x="220" y="86" width="176" height="66" rx="9"/>
+    <text x="308" y="114">Tailnet query</text>
+    <text class="detail" x="308" y="137">MS-01 VPN IP</text>
   </g>
   <g id="host-sockets">
-    <text class="label mint" x="210" y="188">Specific IPs</text>
-    <text class="detail" x="210" y="211">LAN and VPN</text>
+    <path class="pass" d="M112 152V305"/>
+    <path class="pass" d="M308 152V305"/>
+    <text class="detail mint" x="210" y="213">Blocky binds</text>
+    <text class="detail mint" x="210" y="236">both addresses</text>
+    <text class="detail mint" x="210" y="259">on MS-01</text>
   </g>
   <g id="blocky">
-    <rect class="teal" x="24" y="266" width="372" height="66" rx="9"/>
-    <text x="210" y="295">Blocky · TCP + UDP 53</text>
-    <text class="detail mint" x="210" y="318">MS-01 host network · freeBind</text>
+    <rect class="teal" x="24" y="306" width="372" height="66" rx="9"/>
+    <text x="210" y="334">Blocky · TCP + UDP 53</text>
+    <text class="detail mint" x="210" y="357">Host LAN IP and host VPN IP</text>
+  </g>
+  <text class="detail" x="210" y="405">Shared host network</text>
+  <text class="heading" x="210" y="469">2 · WHEN TAILSCALE IS LATE</text>
+  <g id="startup">
+    <rect class="blue" x="24" y="491" width="372" height="68" rx="9"/>
+    <text x="210" y="520">freeBind lets Blocky start</text>
+    <text class="detail sky" x="210" y="543">It can bind the missing VPN address</text>
+  </g>
+  <path class="pass" d="M210 559V588"/>
+  <g id="connected">
+    <rect class="teal" x="24" y="589" width="372" height="66" rx="9"/>
+    <text x="210" y="617">Host VPN address appears</text>
+    <text class="detail mint" x="210" y="640">Blocky receives tailnet queries</text>
   </g>
 </svg>

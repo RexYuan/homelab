@@ -1,79 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="407" viewBox="0 0 840 407"
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="611" viewBox="0 0 720 524"
      role="img" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Trace a failed HTTP request</title>
   <desc id="desc">Check DNS, then TCP port 80, then the HTTP response. Resolution and connection failures lead to separate checks. For 502 through 504 inspect the backend. For other responses check the route or application.</desc>
   <defs>
     <style>
-      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      :root {
+        --paper: #f7f9fc; --ink: #18293c; --secondary: #40556e;
+        --stroke: #465f79; --base: #ffffff; --edge: #859ab1;
+        --blue: #eaf1ff; --azure: #4878bb; --sky: #194e9b;
+        --mint: #046459; --amber: #fff1db; --orange: #ac6616;
+        --gold: #8d4706; --flow: #087568; --risk: #a4590b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101a29; --ink: #f2f6ff; --secondary: #c2d3e7;
+          --stroke: #a4bbd3; --base: #1b2c42; --edge: #66829f;
+          --blue: #212f51; --azure: #709ae0; --sky: #acccff;
+          --mint: #82ead3; --amber: #3e3023; --orange: #d19143;
+          --gold: #ffcc84; --flow: #65dcc1; --risk: #ffc070;
+        }
+      }
+      text { font: 600 17px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: var(--ink) }
       rect { stroke-width: 1.6 }
-      .paper { fill: #101a29 }
-      .blue { fill: #212f51; stroke: #5e83bf }
-      .teal { fill: #113c3e; stroke: #35998e }
-      .amber { fill: #3e3023; stroke: #ad7941 }
-      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
-      .label { font-size: 16px; font-weight: 600; fill: #ccdbee }
-      .sky { fill: #a7caff }
-      .mint { fill: #7ce2cb }
-      .gold { fill: #ffc473 }
-      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
-      .warn { fill: none; stroke: #f0b461; stroke-width: 2.2; marker-end: url(#warn-tip) }
+      .paper { fill: var(--paper) }
+      .base { fill: var(--base); stroke: var(--edge) }
+      .blue { fill: var(--blue); stroke: var(--azure) }
+      .amber { fill: var(--amber); stroke: var(--orange) }
+      .detail { font-size: 15.5px; font-weight: 500; fill: var(--secondary) }
+      .sky { fill: var(--sky) }
+      .mint { fill: var(--mint) }
+      .gold { fill: var(--gold) }
+      .compact { display: none }
+      .wire { fill: none; stroke: var(--stroke); stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: var(--flow); stroke-width: 2.2; marker-end: url(#pass-tip) }
+      .warn { fill: none; stroke: var(--risk); stroke-width: 2.2; marker-end: url(#warn-tip) }
+      @media (max-width: 575px) {
+        .wide { display: none }
+        .compact { display: inline }
+        text, .detail { font-size: 27px }
+        rect { stroke-width: 2.7 }
+        .wire, .pass, .warn { stroke-width: 3.5 }
+      }
     </style>
+    <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="var(--stroke)"/>
+    </marker>
     <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--flow)"/>
     </marker>
     <marker id="warn-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#f0b461"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--risk)"/>
     </marker>
   </defs>
-  <rect class="paper" x="0" y="0" width="840" height="407" rx="14"/>
-  <g id="failing-checks">
-    <path class="warn" d="M360 57H479"/>
-    <text class="label gold" x="420" y="46">No</text>
-    <path class="warn" d="M360 170H479"/>
-    <text class="label gold" x="420" y="159">No</text>
-    <path class="warn" d="M360 283H479"/>
-    <text class="label gold" x="420" y="272">502–504</text>
+  <rect class="paper" width="720" height="524" rx="14"/>
+  <g id="errors">
+    <path class="warn" d="M282 66H437"/>
+    <text class="gold" x="360" y="52">No</text>
+    <path class="warn" d="M282 204H437"/>
+    <text class="gold" x="360" y="190">No</text>
+    <path class="warn" d="M282 342H437"/>
+    <text class="gold" x="360" y="328">502–504</text>
   </g>
-  <g id="next-check">
-    <path class="pass" d="M199 90v46"/>
-    <text class="label mint" x="235" y="119">Yes</text>
-    <path class="pass" d="M199 203v46"/>
-    <text class="label mint" x="235" y="232">Yes</text>
-    <path class="pass" d="M199 316V352Q199 362 209 362H479"/>
-    <text class="label mint" x="339" y="350">Other status</text>
+  <g id="next">
+    <path class="pass" d="M152 110V159"/>
+    <text class="mint" x="194" y="141">Yes</text>
+    <path class="pass" d="M152 248V297"/>
+    <text class="mint" x="194" y="279">Yes</text>
+    <path class="wire" d="M152 386V449Q152 461 164 461H437"/>
+    <text class="detail" x="300" y="446">Other status</text>
   </g>
   <g id="lookup">
-    <rect class="blue" x="38" y="24" width="322" height="66" rx="9"/>
-    <text x="199" y="53">Name resolves?</text>
-    <text class="detail sky" x="199" y="76">Check the client resolver</text>
+    <rect class="blue" x="22" y="22" width="260" height="88" rx="9"/>
+    <text class="wide" x="152" y="61">Correct DNS answer?</text>
+    <text class="detail sky wide" x="152" y="84">Check the client resolver</text>
+    <text class="compact" x="152" y="59">Correct DNS</text>
+    <text class="compact sky" x="152" y="91">answer?</text>
   </g>
   <g id="dns">
-    <rect class="amber" x="480" y="24" width="322" height="66" rx="9"/>
-    <text x="641" y="53">DNS path</text>
-    <text class="detail gold" x="641" y="76">Server and split DNS rules</text>
+    <rect class="amber" x="438" y="22" width="260" height="88" rx="9"/>
+    <text class="wide" x="568" y="61">Check DNS routing</text>
+    <text class="detail gold wide" x="568" y="84">Resolver and split DNS rules</text>
+    <text class="compact" x="568" y="59">Check resolver</text>
+    <text class="compact gold" x="568" y="91">and split DNS</text>
   </g>
-  <g id="tcp">
-    <rect class="blue" x="38" y="137" width="322" height="66" rx="9"/>
-    <text x="199" y="166">Caddy reachable?</text>
-    <text class="detail sky" x="199" y="189">Test TCP port 80</text>
+  <g id="port">
+    <rect class="blue" x="22" y="160" width="260" height="88" rx="9"/>
+    <text class="wide" x="152" y="199">Caddy reachable?</text>
+    <text class="detail sky wide" x="152" y="222">Connect to TCP port 80</text>
+    <text class="compact" x="152" y="197">TCP port 80</text>
+    <text class="compact sky" x="152" y="229">reachable?</text>
   </g>
   <g id="network">
-    <rect class="amber" x="480" y="137" width="322" height="66" rx="9"/>
-    <text x="641" y="166">Network path</text>
-    <text class="detail gold" x="641" y="189">Listener, routes and firewall</text>
+    <rect class="amber" x="438" y="160" width="260" height="88" rx="9"/>
+    <text class="wide" x="568" y="199">Check network path</text>
+    <text class="detail gold wide" x="568" y="222">Listener, routes and firewall</text>
+    <text class="compact" x="568" y="197">Check listener,</text>
+    <text class="compact gold" x="568" y="229">routes, firewall</text>
   </g>
-  <g id="response">
-    <rect class="blue" x="38" y="250" width="322" height="66" rx="9"/>
-    <text x="199" y="279">HTTP response</text>
-    <text class="detail sky" x="199" y="302">Inspect status and logs</text>
+  <g id="reply">
+    <rect class="blue" x="22" y="298" width="260" height="88" rx="9"/>
+    <text class="wide" x="152" y="337">Which HTTP status?</text>
+    <text class="detail sky wide" x="152" y="360">Inspect Caddy’s response</text>
+    <text class="compact" x="152" y="335">Which HTTP</text>
+    <text class="compact sky" x="152" y="367">status?</text>
   </g>
   <g id="backend">
-    <rect class="amber" x="480" y="250" width="322" height="66" rx="9"/>
-    <text x="641" y="279">Backend</text>
-    <text class="detail gold" x="641" y="302">Check upstream and container</text>
+    <rect class="amber" x="438" y="298" width="260" height="88" rx="9"/>
+    <text class="wide" x="568" y="337">Check the backend</text>
+    <text class="detail gold wide" x="568" y="360">Upstream port and container</text>
+    <text class="compact" x="568" y="335">Check backend</text>
+    <text class="compact gold" x="568" y="367">and port</text>
   </g>
-  <g id="route">
-    <rect class="teal" x="480" y="337" width="322" height="50" rx="9"/>
-    <text x="641" y="368">Route or application</text>
+  <g id="app">
+    <rect class="base" x="438" y="418" width="260" height="86" rx="9"/>
+    <text class="wide" x="568" y="456">Check route and app</text>
+    <text class="detail wide" x="568" y="479">Host header and response body</text>
+    <text class="compact" x="568" y="454">Check route</text>
+    <text class="compact" x="568" y="486">and app</text>
   </g>
 </svg>

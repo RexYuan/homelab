@@ -1,63 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="290" viewBox="0 0 840 290"
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="397" viewBox="0 0 720 340"
      role="img" aria-labelledby="title" aria-describedby="desc">
   <title id="title">MS-01 selects the longest matching DNS route</title>
   <desc id="desc">The default route uses independent public resolvers. The LAN and service suffixes use Blocky on its LAN IP. Tailscale supplies the restricted .ts route to svc-blocky while connected.</desc>
   <defs>
     <style>
-      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      :root {
+        --paper: #f7f9fc; --ink: #18293c; --secondary: #40556e;
+        --stroke: #465f79; --base: #ffffff; --edge: #859ab1;
+        --blue: #eaf1ff; --azure: #4878bb; --sky: #194e9b;
+        --teal: #e3f7f2; --green: #148273; --mint: #046459;
+        --flow: #087568; --loop: #245dad;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101a29; --ink: #f2f6ff; --secondary: #c2d3e7;
+          --stroke: #a4bbd3; --base: #1b2c42; --edge: #66829f;
+          --blue: #212f51; --azure: #709ae0; --sky: #acccff;
+          --teal: #113c3e; --green: #46b7a7; --mint: #82ead3;
+          --flow: #65dcc1; --loop: #99c3ff;
+        }
+      }
+      text { font: 600 17px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: var(--ink) }
       rect { stroke-width: 1.6 }
-      .paper { fill: #101a29 }
-      .base { fill: #1b2c42; stroke: #506986 }
-      .blue { fill: #212f51; stroke: #5e83bf }
-      .teal { fill: #113c3e; stroke: #35998e }
-      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
-      .label { font-size: 16px; font-weight: 600; fill: #ccdbee }
-      .sky { fill: #a7caff }
-      .mint { fill: #7ce2cb }
-      .line { fill: none; stroke: #95acc5; stroke-width: 2 }
-      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
-      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
-      .poll { fill: none; stroke: #98bdff; stroke-width: 2.2; marker-end: url(#poll-tip) }
+      .paper { fill: var(--paper) }
+      .base { fill: var(--base); stroke: var(--edge) }
+      .blue { fill: var(--blue); stroke: var(--azure) }
+      .teal { fill: var(--teal); stroke: var(--green) }
+      .detail { font-size: 15.5px; font-weight: 500; fill: var(--secondary) }
+      .sky { fill: var(--sky) }
+      .mint { fill: var(--mint) }
+      .line { fill: none; stroke: var(--stroke); stroke-width: 2 }
+      .compact { display: none }
+      .wire { fill: none; stroke: var(--stroke); stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: var(--flow); stroke-width: 2.2; marker-end: url(#pass-tip) }
+      .poll { fill: none; stroke: var(--loop); stroke-width: 2.2; marker-end: url(#poll-tip) }
+      @media (max-width: 575px) {
+        .wide { display: none }
+        .compact { display: inline }
+        text, .detail { font-size: 27px }
+        rect, .line { stroke-width: 2.7 }
+        .wire, .pass, .poll { stroke-width: 3.5 }
+      }
     </style>
     <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--stroke)"/>
     </marker>
     <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--flow)"/>
     </marker>
     <marker id="poll-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#98bdff"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--loop)"/>
     </marker>
   </defs>
-  <rect class="paper" x="0" y="0" width="840" height="290" rx="14"/>
-  <g id="route-selection">
-    <path class="line" d="M420 91V119M145 139V129Q145 119 155 119H685Q695 119 695 129V139M420 119V139"/>
-    <circle cx="420" cy="119" r="4" fill="#95acc5"/>
-    <text class="label" x="145" y="161">Other names</text>
-    <text class="label mint" x="420" y="161">.lan and .svc</text>
-    <text class="label sky" x="695" y="161">.ts via VPN</text>
-    <path class="wire" d="M145 170V194"/>
-    <path class="pass" d="M420 170V194"/>
-    <path class="poll" d="M695 170V194"/>
+  <rect class="paper" width="720" height="340" rx="14"/>
+  <g id="fork">
+    <path class="line" d="M360 105V134M120 155V144Q120 134 130 134H590Q600 134 600 144V155M360 134V155"/>
+    <circle cx="360" cy="134" r="4.5" fill="var(--stroke)"/>
+    <text class="wide" x="120" y="188">Other names</text>
+    <text class="compact" x="120" y="188">Public DNS</text>
+    <text class="mint" x="360" y="188">.lan and .svc</text>
+    <text class="sky" x="600" y="188">.ts via VPN</text>
+    <path class="wire" d="M120 203V234"/>
+    <path class="pass" d="M360 203V234"/>
+    <path class="poll" d="M600 203V234"/>
   </g>
   <g id="resolver">
-    <rect class="blue" x="260" y="25" width="320" height="66" rx="9"/>
-    <text x="420" y="54">systemd-resolved</text>
-    <text class="detail sky" x="420" y="77">Longest matching domain</text>
+    <rect class="blue" x="165" y="19" width="390" height="86" rx="9"/>
+    <text class="wide" x="360" y="57">systemd-resolved</text>
+    <text class="detail sky wide" x="360" y="80">Use the longest matching suffix</text>
+    <text class="compact" x="360" y="55">systemd-resolved</text>
+    <text class="compact sky" x="360" y="87">Longest suffix wins</text>
   </g>
-  <g id="default">
-    <rect class="base" x="32" y="195" width="226" height="66" rx="9"/>
-    <text x="145" y="224">Public DNS</text>
-    <text class="detail" x="145" y="247">1.1.1.1 · 9.9.9.9</text>
+  <g id="upstreams">
+    <rect class="base" x="12" y="235" width="216" height="84" rx="9"/>
+    <text class="wide" x="120" y="272">Public DNS</text>
+    <text class="detail wide" x="120" y="295">1.1.1.1 · 9.9.9.9</text>
+    <text class="compact" x="120" y="270">1.1.1.1</text>
+    <text class="compact" x="120" y="302">9.9.9.9</text>
   </g>
-  <g id="lan">
-    <rect class="teal" x="307" y="195" width="226" height="66" rx="9"/>
-    <text x="420" y="224">Blocky</text>
-    <text class="detail mint" x="420" y="247">LAN address</text>
+  <g id="local">
+    <rect class="teal" x="252" y="235" width="216" height="84" rx="9"/>
+    <text class="wide" x="360" y="272">Blocky</text>
+    <text class="detail mint wide" x="360" y="295">MS-01 LAN address</text>
+    <text class="compact" x="360" y="270">Blocky</text>
+    <text class="compact mint" x="360" y="302">LAN IP</text>
   </g>
-  <g id="vpn">
-    <rect class="blue" x="582" y="195" width="226" height="66" rx="9"/>
-    <text x="695" y="224">Tailscale DNS</text>
-    <text class="detail sky" x="695" y="247">svc-blocky for .ts</text>
+  <g id="sidecar">
+    <rect class="blue" x="492" y="235" width="216" height="84" rx="9"/>
+    <text class="wide" x="600" y="272">svc-blocky</text>
+    <text class="detail sky wide" x="600" y="295">Restricted resolver</text>
+    <text class="compact" x="600" y="270">svc-blocky</text>
+    <text class="compact sky" x="600" y="302">Sidecar IP</text>
   </g>
 </svg>

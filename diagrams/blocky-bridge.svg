@@ -1,62 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360"
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="676" viewBox="0 0 420 676"
      role="img" aria-labelledby="title" aria-describedby="desc">
   <title id="title">DNS paths through homelab-blocky</title>
-  <desc id="desc">Docker publishes DNS only on the LAN IP. A separate svc-blocky sidecar forwards tailnet queries. The dashed bridge contains both containers. Blocky listens on TCP and UDP 53 without freeBind.</desc>
+  <desc id="desc">Docker forwards LAN DNS directly to Blocky at 172.22.53.2. The dashed bridge also contains the svc-blocky sidecar at 172.22.53.3. Tailnet DNS begins when the sidecar connects. Blocky starts independently without freeBind.</desc>
   <defs>
     <style>
-      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      :root {
+        --paper: #f7f9fc; --ink: #18293c; --secondary: #40556e;
+        --stroke: #465f79; --base: #ffffff; --edge: #859ab1;
+        --blue: #eaf1ff; --azure: #4878bb; --sky: #194e9b;
+        --teal: #e3f7f2; --green: #148273; --mint: #046459;
+        --flow: #087568;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101a29; --ink: #f2f6ff; --secondary: #c2d3e7;
+          --stroke: #a4bbd3; --base: #1b2c42; --edge: #66829f;
+          --blue: #212f51; --azure: #709ae0; --sky: #acccff;
+          --teal: #113c3e; --green: #46b7a7; --mint: #82ead3;
+          --flow: #65dcc1;
+        }
+      }
+      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: var(--ink) }
       rect { stroke-width: 1.6 }
-      .paper { fill: #101a29 }
-      .base { fill: #1b2c42; stroke: #506986 }
-      .blue { fill: #212f51; stroke: #5e83bf }
-      .teal { fill: #113c3e; stroke: #35998e }
-      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
-      .heading { font-size: 16px; letter-spacing: 1px; fill: #b2c7df }
-      .sky { fill: #a7caff }
-      .mint { fill: #7ce2cb }
-      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
-      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
-      .bridge { fill: none; stroke: #95acc5; stroke-width: 1.6; stroke-dasharray: 6 5; stroke-linecap: round }
+      .paper { fill: var(--paper) }
+      .base { fill: var(--base); stroke: var(--edge) }
+      .blue { fill: var(--blue); stroke: var(--azure) }
+      .teal { fill: var(--teal); stroke: var(--green) }
+      .detail { font-size: 16px; font-weight: 500; fill: var(--secondary) }
+      .heading { font-size: 16px; letter-spacing: 1px; fill: var(--secondary) }
+      .sky { fill: var(--sky) }
+      .mint { fill: var(--mint) }
+      .bridge { fill: none; stroke: var(--stroke); stroke-width: 1.6; stroke-dasharray: 6 5; stroke-linecap: round }
+      .wire { fill: none; stroke: var(--stroke); stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: var(--flow); stroke-width: 2.2; marker-end: url(#pass-tip) }
     </style>
     <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--stroke)"/>
     </marker>
     <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--flow)"/>
     </marker>
   </defs>
-  <rect class="paper" x="0" y="0" width="420" height="360" rx="14"/>
-  <text class="heading sky" x="210" y="34">AFTER · BRIDGE + SIDECAR</text>
-  <path class="bridge" d="M298 146H222Q210 146 210 158V242Q210 252 200 252H122 M102 252H24Q12 252 12 264V332Q12 344 24 344H396Q408 344 408 332V158Q408 146 396 146H318"/>
-  <g id="request-paths">
-    <path class="wire" d="M112 120V157"/>
-    <path class="wire" d="M308 120V157"/>
-    <path class="pass" d="M112 224V265"/>
-    <path class="pass" d="M308 224V265"/>
-  </g>
+  <rect class="paper" width="420" height="676" rx="14"/>
+  <text class="heading sky" x="210" y="33">AFTER · BRIDGE + SIDECAR</text>
+  <text class="heading" x="210" y="69">1 · DNS QUERY PATHS</text>
   <g id="lan">
-    <rect class="base" x="24" y="54" width="176" height="66" rx="9"/>
-    <text x="112" y="83">LAN query</text>
-    <text class="detail" x="112" y="106">MS-01 LAN IP</text>
+    <rect class="base" x="24" y="86" width="176" height="66" rx="9"/>
+    <text x="112" y="114">LAN query</text>
+    <text class="detail" x="112" y="137">MS-01 LAN IP</text>
   </g>
-  <g id="tailnet">
-    <rect class="base" x="220" y="54" width="176" height="66" rx="9"/>
-    <text x="308" y="83">Tailnet query</text>
-    <text class="detail" x="308" y="106">svc-blocky IP</text>
+  <g id="vpn">
+    <rect class="base" x="220" y="86" width="176" height="66" rx="9"/>
+    <text x="308" y="114">Tailnet query</text>
+    <text class="detail" x="308" y="137">svc-blocky IP</text>
   </g>
-  <g id="publish">
-    <rect class="blue" x="24" y="158" width="176" height="66" rx="9"/>
-    <text x="112" y="187">Docker port</text>
-    <text class="detail sky" x="112" y="210">LAN only · 53</text>
+  <path class="bridge" d="M298 176H222Q210 176 210 188V274Q210 286 198 286H122 M102 286H24Q12 286 12 298V416Q12 428 24 428H396Q408 428 408 416V188Q408 176 396 176H318"/>
+  <g id="dns-forwarding">
+    <path class="wire" d="M112 152V189"/>
+    <path class="wire" d="M308 152V189"/>
+    <path class="pass" d="M112 262V305"/>
+    <path class="pass" d="M308 262V305"/>
+  </g>
+  <g id="publish-lan">
+    <rect class="blue" x="24" y="190" width="176" height="72" rx="9"/>
+    <text x="112" y="221">Docker port 53</text>
+    <text class="detail sky" x="112" y="244">LAN address only</text>
   </g>
   <g id="sidecar">
-    <rect class="blue" x="220" y="158" width="176" height="66" rx="9"/>
-    <text x="308" y="187">Tailscale sidecar</text>
-    <text class="detail sky" x="308" y="210">Forwards to Blocky</text>
+    <rect class="blue" x="220" y="190" width="176" height="72" rx="9"/>
+    <text x="308" y="221">DNS sidecar</text>
+    <text class="detail sky" x="308" y="244">172.22.53.3</text>
   </g>
   <g id="blocky">
-    <rect class="teal" x="24" y="266" width="372" height="66" rx="9"/>
-    <text x="210" y="295">Blocky · TCP + UDP 53</text>
-    <text class="detail mint" x="210" y="318">homelab-blocky · no freeBind</text>
+    <rect class="teal" x="24" y="306" width="372" height="66" rx="9"/>
+    <text x="210" y="334">Blocky · TCP + UDP 53</text>
+    <text class="detail mint" x="210" y="357">172.22.53.2 · bridge IP</text>
+  </g>
+  <g id="network">
+    <g transform="translate(80 389)" fill="none" stroke="var(--stroke)" stroke-width="1.8" stroke-linejoin="round">
+      <rect width="46" height="20" rx="4"/>
+      <path d="M6 6h8v6h-2v2H8v-2H6Z M19 6h8v6h-2v2h-4v-2h-2Z M32 6h8v6h-2v2h-4v-2h-2Z"/>
+    </g>
+    <text x="242" y="405">homelab-blocky</text>
+  </g>
+  <text class="heading" x="210" y="469">2 · WHEN TAILSCALE IS LATE</text>
+  <g id="startup">
+    <rect class="blue" x="24" y="491" width="372" height="68" rx="9"/>
+    <text x="210" y="520">LAN DNS starts independently</text>
+    <text class="detail sky" x="210" y="543">Only the sidecar waits for the VPN</text>
+  </g>
+  <path class="pass" d="M210 559V588"/>
+  <g id="connected">
+    <rect class="teal" x="24" y="589" width="372" height="66" rx="9"/>
+    <text x="210" y="617">Sidecar connects</text>
+    <text class="detail mint" x="210" y="640">It forwards queries to 172.22.53.2</text>
   </g>
 </svg>

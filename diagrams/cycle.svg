@@ -1,56 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="282" viewBox="0 0 840 282"
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="401" viewBox="0 0 720 344"
      role="img" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Potential boot cycle if Docker waits for the VPN</title>
   <desc id="desc">In this hypothetical configuration Docker waits for Tailscale. Tailscale may need public DNS. If the host resolver relies on Blocky, Blocky in turn needs Docker.</desc>
   <defs>
     <style>
-      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      :root {
+        --paper: #f7f9fc; --ink: #18293c; --secondary: #40556e;
+        --stroke: #465f79; --base: #ffffff; --edge: #859ab1;
+        --amber: #fff1db; --orange: #ac6616; --gold: #8d4706;
+        --risk: #a4590b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101a29; --ink: #f2f6ff; --secondary: #c2d3e7;
+          --stroke: #a4bbd3; --base: #1b2c42; --edge: #66829f;
+          --amber: #3e3023; --orange: #d19143; --gold: #ffcc84;
+          --risk: #ffc070;
+        }
+      }
+      text { font: 600 17px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: var(--ink) }
       rect { stroke-width: 1.6 }
-      .paper { fill: #101a29 }
-      .base { fill: #1b2c42; stroke: #506986 }
-      .amber { fill: #3e3023; stroke: #ad7941 }
-      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
-      .gold { fill: #ffc473 }
+      .paper { fill: var(--paper) }
+      .base { fill: var(--base); stroke: var(--edge) }
+      .amber { fill: var(--amber); stroke: var(--orange) }
+      .detail { font-size: 15.5px; font-weight: 500; fill: var(--secondary) }
+      .gold { fill: var(--gold) }
       .optional { stroke-dasharray: 6 6 }
-      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
-      .warn { fill: none; stroke: #f0b461; stroke-width: 2.2; marker-end: url(#warn-tip) }
+      .compact { display: none }
+      .wire { fill: none; stroke: var(--stroke); stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .warn { fill: none; stroke: var(--risk); stroke-width: 2.2; marker-end: url(#warn-tip) }
+      @media (max-width: 575px) {
+        .wide { display: none }
+        .compact { display: inline }
+        text, .detail { font-size: 27px }
+        rect { stroke-width: 2.7 }
+        .wire, .warn { stroke-width: 3.5 }
+      }
     </style>
     <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--stroke)"/>
     </marker>
     <marker id="warn-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#f0b461"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--risk)"/>
     </marker>
   </defs>
-  <rect class="paper" x="0" y="0" width="840" height="282" rx="14"/>
-  <g id="dependencies">
-    <path class="warn" d="M352 60H487"/>
-    <path class="warn optional" d="M638 93V188"/>
-    <path class="wire" d="M488 222H353"/>
-    <path class="wire" d="M202 189V94"/>
+  <rect class="paper" width="720" height="344" rx="14"/>
+  <g id="prerequisites">
+    <path class="warn" d="M292 64H427"/>
+    <path class="warn optional" d="M564 108V235"/>
+    <path class="wire" d="M428 280H293"/>
+    <path class="wire" d="M156 236V109"/>
   </g>
   <g id="docker">
-    <rect class="amber" x="52" y="27" width="300" height="66" rx="9"/>
-    <text x="202" y="56">Docker</text>
-    <text class="detail gold" x="202" y="79">Waits for VPN</text>
+    <rect class="amber" x="20" y="20" width="272" height="88" rx="9"/>
+    <text class="wide" x="156" y="59">Docker</text>
+    <text class="detail gold wide" x="156" y="82">Waits for Tailscale</text>
+    <text class="compact" x="156" y="57">Docker</text>
+    <text class="compact gold" x="156" y="89">Waits for VPN</text>
   </g>
   <g id="vpn">
-    <rect class="amber" x="488" y="27" width="300" height="66" rx="9"/>
-    <text x="638" y="56">Tailscale</text>
-    <text class="detail gold" x="638" y="79">May need public DNS</text>
+    <rect class="amber" x="428" y="20" width="272" height="88" rx="9"/>
+    <text class="wide" x="564" y="59">Tailscale</text>
+    <text class="detail gold wide" x="564" y="82">May need public DNS</text>
+    <text class="compact" x="564" y="57">Tailscale</text>
+    <text class="compact gold" x="564" y="89">May need DNS</text>
   </g>
-  <g id="host">
-    <rect class="base" x="488" y="189" width="300" height="66" rx="9"/>
-    <text x="638" y="218">Host resolver</text>
-    <text class="detail" x="638" y="241">Uses local Blocky</text>
+  <g id="host-dns">
+    <rect class="base" x="428" y="236" width="272" height="88" rx="9"/>
+    <text class="wide" x="564" y="275">Host resolver</text>
+    <text class="detail wide" x="564" y="298">Asks local Blocky</text>
+    <text class="compact" x="564" y="273">Host resolver</text>
+    <text class="compact" x="564" y="305">Asks Blocky</text>
   </g>
-  <g id="dns">
-    <rect class="base" x="52" y="189" width="300" height="66" rx="9"/>
-    <text x="202" y="218">Blocky</text>
-    <text class="detail" x="202" y="241">Runs in Docker</text>
+  <g id="blocky">
+    <rect class="base" x="20" y="236" width="272" height="88" rx="9"/>
+    <text class="wide" x="156" y="275">Blocky</text>
+    <text class="detail wide" x="156" y="298">Needs Docker to start</text>
+    <text class="compact" x="156" y="273">Blocky</text>
+    <text class="compact" x="156" y="305">Needs Docker</text>
   </g>
   <g id="risk">
-    <text class="gold" x="420" y="137">Potential boot cycle</text>
-    <text class="detail" x="420" y="160">Arrows point to prerequisites</text>
+    <text class="gold" x="360" y="163">Possible boot cycle</text>
+    <text class="detail wide" x="360" y="194">Arrows point to prerequisites</text>
+    <text class="compact detail" x="360" y="194">A → B if A needs B</text>
   </g>
 </svg>

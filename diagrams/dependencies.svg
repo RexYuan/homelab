@@ -1,73 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="304" viewBox="0 0 840 304"
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="413" viewBox="0 0 720 354"
      role="img" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Docker requires the reserved LAN address</title>
   <desc id="desc">NetworkManager obtains the reserved IPv4 address. The pre-start check releases Docker, which restores containers. Host Tailscale starts independently. Docker restores both Blocky and its separate Tailscale sidecar. Only remote access needs the corresponding VPN endpoint.</desc>
   <defs>
     <style>
-      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      :root {
+        --paper: #f7f9fc; --ink: #18293c; --secondary: #40556e;
+        --stroke: #465f79; --base: #ffffff; --edge: #859ab1;
+        --blue: #eaf1ff; --azure: #4878bb; --sky: #194e9b;
+        --teal: #e3f7f2; --green: #148273; --mint: #046459;
+        --flow: #087568;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101a29; --ink: #f2f6ff; --secondary: #c2d3e7;
+          --stroke: #a4bbd3; --base: #1b2c42; --edge: #66829f;
+          --blue: #212f51; --azure: #709ae0; --sky: #acccff;
+          --teal: #113c3e; --green: #46b7a7; --mint: #82ead3;
+          --flow: #65dcc1;
+        }
+      }
+      text { font: 600 17px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: var(--ink) }
       rect { stroke-width: 1.6 }
-      .paper { fill: #101a29 }
-      .base { fill: #1b2c42; stroke: #506986 }
-      .blue { fill: #212f51; stroke: #5e83bf }
-      .teal { fill: #113c3e; stroke: #35998e }
-      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
-      .heading { font-size: 16px; letter-spacing: 1px; fill: #b2c7df }
-      .sky { fill: #a7caff }
-      .mint { fill: #7ce2cb }
+      .paper { fill: var(--paper) }
+      .base { fill: var(--base); stroke: var(--edge) }
+      .blue { fill: var(--blue); stroke: var(--azure) }
+      .teal { fill: var(--teal); stroke: var(--green) }
+      .detail { font-size: 15.5px; font-weight: 500; fill: var(--secondary) }
+      .heading { font-size: 15.5px; letter-spacing: 1px; fill: var(--secondary) }
+      .sky { fill: var(--sky) }
+      .mint { fill: var(--mint) }
       .optional { stroke-dasharray: 6 6 }
-      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
-      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
+      .compact { display: none }
+      .wire { fill: none; stroke: var(--stroke); stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: var(--flow); stroke-width: 2.2; marker-end: url(#pass-tip) }
+      @media (max-width: 575px) {
+        .wide { display: none }
+        .compact { display: inline }
+        text, .detail, .heading { font-size: 27px }
+        rect { stroke-width: 2.7 }
+        .wire, .pass { stroke-width: 3.5 }
+      }
     </style>
     <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--stroke)"/>
     </marker>
     <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--flow)"/>
     </marker>
   </defs>
-  <rect class="paper" x="0" y="0" width="840" height="304" rx="14"/>
-  <g id="lan-requirement">
-    <path class="pass" d="M145 131V202"/>
-    <path class="pass" d="M258 236H273Q282 236 282 227V107Q282 98 291 98H306"/>
-    <path class="pass" d="M420 131V202"/>
+  <rect class="paper" width="720" height="354" rx="14"/>
+  <g id="required">
+    <path class="pass" d="M120 145V245"/>
+    <path class="pass" d="M222 289H232Q240 289 240 281V110Q240 101 250 101H257"/>
+    <path class="pass" d="M360 145V245"/>
   </g>
-  <g id="optional-access">
-    <path class="wire optional" d="M695 131V202"/>
-    <path class="wire optional" d="M533 236H581"/>
+  <g id="optional">
+    <path class="wire optional" d="M600 145V245"/>
+    <path class="wire optional" d="M462 289H497"/>
   </g>
   <g id="lanes">
-    <text class="heading" x="145" y="38">LAN</text>
-    <text class="heading" x="420" y="38">DOCKER</text>
-    <text class="heading" x="695" y="38">TAILSCALE</text>
+    <text class="heading" x="120" y="37">LAN</text>
+    <text class="heading" x="360" y="37">DOCKER</text>
+    <text class="heading" x="600" y="37">TAILSCALE</text>
   </g>
   <g id="manager">
-    <rect class="base" x="32" y="65" width="226" height="66" rx="9"/>
-    <text x="145" y="94">NetworkManager</text>
-    <text class="detail" x="145" y="117">LACP + DHCPv4</text>
+    <rect class="base" x="18" y="57" width="204" height="88" rx="9"/>
+    <text class="wide" x="120" y="96">NetworkManager</text>
+    <text class="detail wide" x="120" y="119">LACP + DHCPv4</text>
+    <text class="compact" x="120" y="94">LACP</text>
+    <text class="compact" x="120" y="126">DHCPv4</text>
   </g>
   <g id="guard">
-    <rect class="blue" x="307" y="65" width="226" height="66" rx="9"/>
-    <text x="420" y="94">Pre-start check</text>
-    <text class="detail sky" x="420" y="117">Exact LAN address</text>
+    <rect class="blue" x="258" y="57" width="204" height="88" rx="9"/>
+    <text class="wide" x="360" y="96">Pre-start check</text>
+    <text class="detail sky wide" x="360" y="119">Exact IP on bond0</text>
+    <text class="compact" x="360" y="94">Check</text>
+    <text class="compact sky" x="360" y="126">bond0 IP</text>
   </g>
-  <g id="vpn">
-    <rect class="base" x="582" y="65" width="226" height="66" rx="9"/>
-    <text x="695" y="94">Host Tailscale</text>
-    <text class="detail" x="695" y="117">Independent startup</text>
+  <g id="host">
+    <rect class="base" x="498" y="57" width="204" height="88" rx="9"/>
+    <text class="wide" x="600" y="96">Host Tailscale</text>
+    <text class="detail wide" x="600" y="119">Starts independently</text>
+    <text class="compact" x="600" y="94">Host VPN</text>
+    <text class="compact" x="600" y="126">Independent</text>
   </g>
+  <text class="detail mint wide" x="168" y="203">Assigns</text>
+  <text class="detail mint wide" x="420" y="203">Allows start</text>
+  <text class="detail wide" x="640" y="203">HTTP</text>
   <g id="address">
-    <rect class="teal" x="32" y="203" width="226" height="66" rx="9"/>
-    <text x="145" y="232">LAN IPv4</text>
-    <text class="detail mint" x="145" y="255">Reserved address</text>
+    <rect class="teal" x="18" y="246" width="204" height="86" rx="9"/>
+    <text class="wide" x="120" y="284">LAN IPv4</text>
+    <text class="detail mint wide" x="120" y="307">Reserved address</text>
+    <text class="compact" x="120" y="282">Reserved</text>
+    <text class="compact mint" x="120" y="314">LAN IPv4</text>
   </g>
   <g id="daemon">
-    <rect class="teal" x="307" y="203" width="226" height="66" rx="9"/>
-    <text x="420" y="232">Docker daemon</text>
-    <text class="detail mint" x="420" y="255">Restore containers</text>
+    <rect class="teal" x="258" y="246" width="204" height="86" rx="9"/>
+    <text class="wide" x="360" y="284">Docker starts</text>
+    <text class="detail mint wide" x="360" y="307">Restores containers</text>
+    <text class="compact" x="360" y="282">Restore</text>
+    <text class="compact mint" x="360" y="314">containers</text>
   </g>
   <g id="remote">
-    <rect class="base" x="582" y="203" width="226" height="66" rx="9"/>
-    <text x="695" y="232">Remote access</text>
-    <text class="detail" x="695" y="255">HTTP host · DNS sidecar</text>
+    <rect class="base" x="498" y="246" width="204" height="86" rx="9"/>
+    <text class="wide" x="600" y="284">Remote access</text>
+    <text class="detail wide" x="600" y="307">HTTP host · DNS sidecar</text>
+    <text class="compact" x="600" y="282">Remote</text>
+    <text class="compact" x="600" y="314">HTTP + DNS</text>
   </g>
 </svg>

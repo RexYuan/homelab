@@ -1,74 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="352" viewBox="0 0 840 352"
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="481" viewBox="0 0 720 412"
      role="img" aria-labelledby="title" aria-describedby="desc">
   <title id="title">LAN and tailnet clients reach both services on MS-01</title>
   <desc id="desc">LAN requests enter through bond0. Tailnet DNS goes to svc-blocky while HTTP goes to the host Tailscale IP. Both paths use Blocky on port 53 and Caddy on port 80. The gap at the crossing separates the connections.</desc>
   <defs>
     <style>
-      text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #f2f6ff }
+      :root {
+        --paper: #f7f9fc; --ink: #18293c; --secondary: #40556e;
+        --stroke: #465f79; --base: #ffffff; --edge: #859ab1;
+        --blue: #eaf1ff; --azure: #4878bb; --sky: #194e9b;
+        --teal: #e3f7f2; --green: #148273; --mint: #046459;
+        --flow: #087568; --loop: #245dad;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #101a29; --ink: #f2f6ff; --secondary: #c2d3e7;
+          --stroke: #a4bbd3; --base: #1b2c42; --edge: #66829f;
+          --blue: #212f51; --azure: #709ae0; --sky: #acccff;
+          --teal: #113c3e; --green: #46b7a7; --mint: #82ead3;
+          --flow: #65dcc1; --loop: #99c3ff;
+        }
+      }
+      text { font: 600 17px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: var(--ink) }
       rect { stroke-width: 1.6 }
-      .paper { fill: #101a29 }
-      .base { fill: #1b2c42; stroke: #506986 }
-      .blue { fill: #212f51; stroke: #5e83bf }
-      .teal { fill: #113c3e; stroke: #35998e }
-      .detail { font-size: 16px; font-weight: 500; fill: #c2d3e7 }
-      .sky { fill: #a7caff }
-      .mint { fill: #7ce2cb }
-      .wire { fill: none; stroke: #95acc5; stroke-width: 2.2; marker-end: url(#wire-tip) }
-      .pass { fill: none; stroke: #58d6ba; stroke-width: 2.2; marker-end: url(#pass-tip) }
+      .paper { fill: var(--paper) }
+      .base { fill: var(--base); stroke: var(--edge) }
+      .blue { fill: var(--blue); stroke: var(--azure) }
+      .teal { fill: var(--teal); stroke: var(--green) }
+      .detail { font-size: 15.5px; font-weight: 500; fill: var(--secondary) }
+      .sky { fill: var(--sky) }
+      .mint { fill: var(--mint) }
+      .gap { fill: none; stroke: var(--paper); stroke-width: 12 }
+      .compact { display: none }
+      .wire { fill: none; stroke: var(--stroke); stroke-width: 2.2; marker-end: url(#wire-tip) }
+      .pass { fill: none; stroke: var(--flow); stroke-width: 2.2; marker-end: url(#pass-tip) }
+      .poll { fill: none; stroke: var(--loop); stroke-width: 2.2; marker-end: url(#poll-tip) }
+      @media (max-width: 575px) {
+        .wide { display: none }
+        .compact { display: inline }
+        text, .detail { font-size: 27px }
+        rect { stroke-width: 2.7 }
+        .wire, .pass, .poll { stroke-width: 3.5 }
+      }
     </style>
     <marker id="wire-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#95acc5"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--stroke)"/>
     </marker>
     <marker id="pass-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0 10 5 0 10Z" fill="#58d6ba"/>
+      <path d="M0 0 10 5 0 10Z" fill="var(--flow)"/>
+    </marker>
+    <marker id="poll-tip" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="var(--loop)"/>
     </marker>
   </defs>
-  <rect class="paper" x="0" y="0" width="840" height="352" rx="14"/>
-  <g id="client-paths">
-    <path class="wire" d="M215 89V128"/>
-    <path class="wire" d="M535 89V128"/>
-    <path class="wire" d="M715 89V128"/>
-    <path class="pass" d="M155 195V262"/>
-    <path class="pass" d="M715 195V262"/>
-    <path class="pass" d="M275 195V231Q275 240 284 240H526Q535 240 535 249V262"/>
-    <path d="M335 233V247" stroke="#101a29" stroke-width="12"/>
-    <path class="pass" d="M535 195V209Q535 218 526 218H344Q335 218 335 227V262"/>
+  <rect class="paper" width="720" height="412" rx="14"/>
+  <g id="connections">
+    <path class="wire" d="M180 90V135"/>
+    <path class="wire" d="M460 90V135"/>
+    <path class="wire" d="M628 90V135"/>
+    <path class="pass" d="M98 222V311"/>
+    <path class="poll" d="M628 222V311"/>
+    <path class="poll" d="M262 222V267Q262 278 273 278H449Q460 278 460 289V311"/>
+    <path class="gap" d="M293 269V287"/>
+    <path class="pass" d="M460 222V236Q460 247 449 247H304Q293 247 293 258V311"/>
   </g>
   <g id="lan">
-    <rect class="base" x="50" y="23" width="330" height="66" rx="9"/>
-    <text x="215" y="62">LAN clients</text>
+    <rect class="base" x="22" y="20" width="316" height="70" rx="9"/>
+    <text class="wide" x="180" y="50">LAN clients</text>
+    <text class="detail wide" x="180" y="73">share.svc</text>
+    <text class="compact" x="180" y="64">LAN clients</text>
   </g>
   <g id="tailnet">
-    <rect class="base" x="460" y="23" width="330" height="66" rx="9"/>
-    <text x="625" y="62">Tailnet clients</text>
+    <rect class="base" x="382" y="20" width="316" height="70" rx="9"/>
+    <text class="wide" x="540" y="50">Tailnet clients</text>
+    <text class="detail wide" x="540" y="73">share.svc.ts</text>
+    <text class="compact" x="540" y="64">Tailnet clients</text>
   </g>
   <g id="bond">
-    <rect class="blue" x="50" y="129" width="330" height="66" rx="9"/>
-    <text x="215" y="158">bond0</text>
-    <text class="detail sky" x="215" y="181">2 × 10 GbE · LACP</text>
+    <rect class="blue" x="22" y="136" width="316" height="86" rx="9"/>
+    <text class="wide" x="209" y="174">MS-01 · bond0</text>
+    <text class="detail sky wide" x="209" y="197">2 × 10 GbE · LACP</text>
+    <text class="compact" x="180" y="172">bond0</text>
+    <text class="compact sky" x="180" y="204">2 × 10 GbE</text>
   </g>
-  <g id="tailnet-dns">
-    <rect class="blue" x="450" y="129" width="170" height="66" rx="9"/>
-    <text x="535" y="158">svc-blocky</text>
-    <text class="detail sky" x="535" y="181">DNS sidecar</text>
+  <g id="bond-ports" class="wide">
+    <path d="M47 170h22v16h-6v4H53v-4h-6Z M77 170h22v16h-6v4H83v-4h-6Z" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/>
+    <path d="M53 171v5m5-5v5m5-5v5m20-5v5m5-5v5m5-5v5" stroke="var(--sky)" stroke-width="2"/>
   </g>
-  <g id="tailnet-http">
-    <rect class="blue" x="630" y="129" width="170" height="66" rx="9"/>
-    <text x="715" y="158">MS-01</text>
-    <text class="detail sky" x="715" y="181">Host tailscale0</text>
+  <g id="vpn-dns">
+    <rect class="blue" x="382" y="136" width="156" height="86" rx="9"/>
+    <text class="wide" x="460" y="174">svc-blocky</text>
+    <text class="detail sky wide" x="460" y="197">DNS sidecar</text>
+    <text class="compact" x="460" y="172">svc-blocky</text>
+    <text class="compact sky" x="460" y="204">Sidecar</text>
   </g>
-  <g id="bond-members" transform="translate(-18 0)">
-    <path d="M94 156H115V171H109V175H100V171H94Z M124 156H145V171H139V175H130V171H124Z" fill="#101a29" stroke="#a7caff" stroke-width="1.8"/>
-    <path d="M100 157v5m5-5v5m5-5v5m20-5v5m5-5v5m5-5v5" stroke="#a7caff" stroke-width="1.7"/>
+  <g id="vpn-http">
+    <rect class="blue" x="550" y="136" width="156" height="86" rx="9"/>
+    <text class="wide" x="628" y="174">MS-01</text>
+    <text class="detail sky wide" x="628" y="197">Host tailscale0</text>
+    <text class="compact" x="628" y="172">MS-01</text>
+    <text class="compact sky" x="628" y="204">Host VPN</text>
   </g>
   <g id="dns">
-    <rect class="teal" x="50" y="263" width="330" height="66" rx="9"/>
-    <text x="215" y="292">Blocky</text>
-    <text class="detail mint" x="215" y="315">DNS · TCP + UDP 53</text>
+    <rect class="teal" x="22" y="312" width="316" height="80" rx="9"/>
+    <text class="wide" x="180" y="347">Blocky</text>
+    <text class="detail mint wide" x="180" y="370">DNS · TCP and UDP 53</text>
+    <text class="compact" x="180" y="345">Blocky</text>
+    <text class="compact mint" x="180" y="377">DNS · 53</text>
   </g>
   <g id="http">
-    <rect class="teal" x="460" y="263" width="330" height="66" rx="9"/>
-    <text x="625" y="292">Caddy</text>
-    <text class="detail mint" x="625" y="315">HTTP · TCP 80 → backends</text>
+    <rect class="blue" x="382" y="312" width="316" height="80" rx="9"/>
+    <text class="wide" x="540" y="347">Caddy</text>
+    <text class="detail sky wide" x="540" y="370">HTTP · TCP 80</text>
+    <text class="compact" x="540" y="345">Caddy</text>
+    <text class="compact sky" x="540" y="377">HTTP · 80</text>
   </g>
 </svg>
